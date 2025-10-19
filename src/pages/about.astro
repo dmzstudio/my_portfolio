@@ -1,0 +1,52 @@
+---
+// src/pages/about.astro
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SITE_TITLE } from "../consts";
+import AboutHeroImage from "../assets/blog-placeholder-about.jpg";
+
+// Define a unique description for the About page
+const pageDescription =
+    "Learn more about me, {SITE_TITLE}, and my background in web development.";
+const pageTitle = `${SITE_TITLE} - About`;
+---
+
+<html lang="en">
+    <head>
+        <BaseHead title={pageTitle} description={pageDescription} />
+    </head>
+    <body>
+        <Header />
+        <main>
+            <!-- FIX: Create an <img> tag and use the .src property -->
+            <img
+                src={AboutHeroImage.src}
+                alt="A professional photo of a web developer"
+                width={AboutHeroImage.width}
+                height={AboutHeroImage.height}
+                class="about-hero-image"
+            />
+
+            <h1>About Me</h1>
+
+            <p>
+                Hi, I'm {SITE_TITLE}, a web developer specializing in creating
+                fast, responsive, and user-friendly and accessible web
+                applications.
+            </p>
+            <p>
+                I like working with modern JavaScript tools like Bun, Hono,
+                Vite, TanStack and Tailwind CSS. I also have extensive
+                experience working with Ruby on Rails.
+            </p>
+            <p>
+                When I'm not coding, I enjoy the great outdoors, hiking,
+                trekking, cycling, and photography. I also enjoy audio
+                engineering, playing music, playing video games, watching
+                movies, traveling, reading, and learning languages.
+            </p>
+        </main>
+        <Footer />
+    </body>
+</html>

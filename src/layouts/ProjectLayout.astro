@@ -1,0 +1,61 @@
+---
+// src/layouts/ProjectLayout.astro
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+import type { Project } from "../content.config";
+
+// Define the props this layout expects
+export interface Props {
+    title: string;
+    description: string;
+    image: Project["image"];
+    liveUrl: string;
+    githubUrl: string;
+    tech: Project["tech"];
+}
+
+const { title, description, image, liveUrl, githubUrl, tech } = Astro.props;
+const pageTitle = `Project - ${title}`;
+---
+
+<html lang="en">
+    <head>
+        <BaseHead title={pageTitle} description={description} />
+    </head>
+    <body>
+        <Header />
+        <main>
+            <header class="project-header">
+                {
+                    image && (
+                        <img
+                            src={image.src}
+                            alt={title}
+                            width={image.width}
+                            height={image.height}
+                        />
+                    )
+                }
+                <div class="project-info">
+                    <h1>{title}</h1>
+                    <p>{description}</p>
+                    <div class="tech-stack">
+                        {tech.map((t) => <span class="tech-tag">{t}</span>)}
+                    </div>
+                    <div class="project-links">
+                        <a href={liveUrl}>View Live Project →</a>
+                        <a href={githubUrl}>View Source Code →</a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- The content from your .md file, wrapped in a prose class for nice text styling -->
+            <div class="prose">
+                <slot />
+            </div>
+        </main>
+        <Footer />
+    </body>
+</html>

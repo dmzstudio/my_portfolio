@@ -1,0 +1,33 @@
+---
+// src/pages/index.astro
+import BaseHead from "../components/BaseHead.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { SITE_TITLE } from "../consts";
+
+// Define a description for this specific page
+const pageDescription =
+    "Portfolio homepage for {SITE_TITLE}, a skilled web developer.";
+const pageTitle = `${SITE_TITLE} - Home`;
+---
+
+<html lang="en">
+    <head>
+        <BaseHead title={pageTitle} description={pageDescription} />
+    </head>
+    <body>
+        <Header />
+        <main>
+            <h1>Hi, I'm {SITE_TITLE}.</h1>
+            <p>
+                I'm a web developer who loves building fast and beautiful user
+                experiences with modern tools.
+            </p>
+            <div class="cta-buttons">
+                <a href="/projects/" class="primary-button">View My Work</a>
+                <a href="/about/" class="secondary-button">Learn About Me</a>
+            </div>
+        </main>
+        <Footer />
+    </body>
+</html>

@@ -1,0 +1,34 @@
+---
+// src/pages/projects/[...slug].astro
+import { getCollection } from "astro:content";
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+
+// Get the 'slug' from the URL (e.g., 'project-one')
+export async function getStaticPaths() {
+    // Get all projects from the content collection
+    const projects = await getCollection("projects");
+    // For each project, create a page path and pass the project data as props
+    return projects.map((project) => ({
+        params: { slug: project.slug }, // The slug comes from the file name
+        props: { project },
+    }));
+}
+
+// The 'project' prop is passed from getStaticPaths
+const { project } = Astro.props;
+const { Content } = await project.render();
+---
+
+<!-- Use the layout and pass all the required data as props -->
+<ProjectLayout
+    title={project.data.title}
+    description={project.data.description}
+    imageUrl={project.data.image.url}
+    imageAlt={project.data.image.alt}
+    liveUrl={project.data.liveUrl}
+    githubUrl={project.data.githubUrl}
+    tech={project.data.tech}
+>
+    <!-- Pass the rendered Markdown content into the layout's slot -->
+    <Content />
+</ProjectLayout>

@@ -1,0 +1,67 @@
+---
+// src/pages/projects/index.astro
+import BaseHead from "../../components/BaseHead.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { getCollection, type CollectionEntry } from "astro:content";
+import { SITE_TITLE } from "../../consts";
+import type { Project } from "../../content.config";
+
+const projects: CollectionEntry<"projects">[] = await getCollection("projects");
+
+// Optional: Add a filter to ensure we only render projects that have an image
+const projectsWithImages = projects.filter((p) => p.data.image !== null);
+
+projectsWithImages.sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+const pageTitle = `${SITE_TITLE} - Projects`;
+const pageDescription = `A showcase of web development projects.`;
+---
+
+<html lang="en">
+    <head>
+        <BaseHead title={pageTitle} description={pageDescription} />
+    </head>
+    <body>
+        <Header />
+        <main>
+            <h1>My Projects</h1>
+            <div class="project-grid">
+                {
+                    projectsWithImages.map((project) => (
+                        // This is the most important part: link to the individual project page
+                        <a
+                            href={`/projects/${project.slug}/`}
+                            class="project-card"
+                        >
+                            {/*
+                                FIX: Use the correct properties for the new v5 image object.
+                                Also, add a check since the image is optional in the schema.
+                            */}
+                            {project.data.image && (
+                                <img
+                                    src={project.data.image.src}
+                                    alt={project.data.title}
+                                    width={project.data.image.width}
+                                    height={project.data.image.height}
+                                    loading="lazy"
+                                />
+                            )}
+
+                            <div class="card-content">
+                                <h2>{project.data.title}</h2>
+                                <p>{project.data.description}</p>
+                                <div class="tech-stack">
+                                    {project.data.tech.map((tech: string) => (
+                                        <span class="tech-tag">{tech}</span>
+                                    ))}
+                                </div>
+                            </div>
+                        </a>
+                    ))
+                }
+            </div>
+        </main>
+        <Footer />
+    </body>
+</html>
